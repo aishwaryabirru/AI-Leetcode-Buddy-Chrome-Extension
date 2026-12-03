@@ -9,7 +9,7 @@ export class GeminiProvider implements LLMProvider {
   }
 
   async complete(prompt: string, systemPrompt: string, maxTokens = 4096): Promise<string> {
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${this.apiKey}`;
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${this.apiKey}`;
     const response = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -29,7 +29,7 @@ export class GeminiProvider implements LLMProvider {
   }
 
   async *stream(prompt: string, systemPrompt: string, maxTokens = 4096): AsyncGenerator<string> {
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent?alt=sse&key=${this.apiKey}`;
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse&key=${this.apiKey}`;
     const response = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -66,3 +66,4 @@ export class GeminiProvider implements LLMProvider {
     }
   }
 }
+
