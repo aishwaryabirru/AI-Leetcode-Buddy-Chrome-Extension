@@ -112,6 +112,4 @@ npm run build:data  # Regenerate company dataset from Code Jeet (run when data u
 - All changes go through feature branches — never commit directly to main
 - Merge only after user approval
 
-## License
 
-MIT
